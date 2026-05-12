@@ -1,0 +1,132 @@
+/* ----------------------------------------------------------------------
+   Splendor — visual design
+   Aesthetic: Renaissance treatise. Aged paper, ink, jewel accents.
+   The board is a manuscript page; cards are entries; chips are seals.
+   ---------------------------------------------------------------------- */
+
+:root {
+  /* Paper & ink */
+  --paper: #f5efe1;
+  --paper-deep: #ebe3d0;
+  --paper-shadow: #d8cdb3;
+  --ink: #1f1a13;
+  --ink-soft: #4a3f30;
+  --ink-faint: #8a7c63;
+  --ink-ghost: #c4b89c;
+  --rule: #b7a888;
+
+  /* Gem colors — saturated but tempered to read as ink-washes, not LEDs */
+  --diamond: #e9e3d0;
+  --diamond-ink: #6b5d3f;
+  --diamond-shadow: #c9bf9e;
+
+  --sapphire: #1d3a6e;
+  --sapphire-ink: #f0eada;
+  --sapphire-shadow: #0e2350;
+
+  --emerald: #1f5a3a;
+  --emerald-ink: #f0eada;
+  --emerald-shadow: #103d27;
+
+  --ruby: #8c1a2b;
+  --ruby-ink: #f0eada;
+  --ruby-shadow: #5a0e1c;
+
+  --onyx: #1a1a1a;
+  --onyx-ink: #ebe3d0;
+  --onyx-shadow: #000000;
+
+  --gold: #b48a3a;
+  --gold-ink: #2a1d09;
+  --gold-shadow: #7d5d22;
+
+  /* Player accent (different per seat) */
+  --seat-1: #8c1a2b;
+  --seat-2: #1d3a6e;
+  --seat-3: #1f5a3a;
+  --seat-4: #b48a3a;
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', 'Times New Roman', serif;
+  --font-body: 'Inter Tight', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+
+  /* Geometry */
+  --radius: 4px;
+  --radius-lg: 8px;
+  --rule-w: 1px;
+  --shadow-soft: 0 1px 2px rgba(31, 26, 19, 0.08), 0 4px 12px rgba(31, 26, 19, 0.06);
+  --shadow-card: 0 2px 4px rgba(31, 26, 19, 0.1), 0 8px 20px rgba(31, 26, 19, 0.08);
+  --shadow-lift: 0 4px 8px rgba(31, 26, 19, 0.14), 0 16px 32px rgba(31, 26, 19, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--paper);
+  /* Subtle paper grain */
+  background-image:
+    radial-gradient(at 20% 30%, rgba(180, 138, 58, 0.04) 0%, transparent 50%),
+    radial-gradient(at 80% 70%, rgba(140, 26, 43, 0.03) 0%, transparent 50%),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0px,
+      transparent 2px,
+      rgba(31, 26, 19, 0.012) 2px,
+      rgba(31, 26, 19, 0.012) 3px
+    );
+  font-feature-settings: 'ss01', 'cv11';
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  margin: 0;
+  letter-spacing: 0.01em;
+}
+
+/* Utility: smallcaps label, used everywhere */
+.label {
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+/* Utility: numeric mono badge */
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}

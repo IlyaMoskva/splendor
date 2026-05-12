@@ -1,0 +1,124 @@
+.playerpanel {
+  background: var(--paper);
+  border: var(--rule-w) solid var(--ink);
+  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: var(--shadow-soft);
+  position: relative;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.playerpanel--current {
+  box-shadow: var(--shadow-card), inset 0 0 0 1px var(--seat-color);
+  transform: translateY(-1px);
+}
+
+.playerpanel--current::before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: 14px;
+  bottom: 14px;
+  width: 3px;
+  background: var(--seat-color);
+  border-radius: 0 2px 2px 0;
+}
+
+.playerpanel__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.playerpanel__seat-mark {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--seat-color);
+  border: 1px solid var(--ink);
+  flex-shrink: 0;
+}
+
+.playerpanel__name-block {
+  flex: 1;
+  min-width: 0;
+}
+
+.playerpanel__name {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.playerpanel__points {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1;
+}
+
+.playerpanel__points-num {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.playerpanel__chips-row,
+.playerpanel__bonuses-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+
+.playerpanel__bonus {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.playerpanel__bonus-num {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  min-width: 10px;
+}
+
+.playerpanel__reserved-row {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+
+.playerpanel__reserved-item .cardview {
+  --card-w: 88px;
+  --card-h: 118px;
+}
+
+.playerpanel__reserved-item .cardview__points {
+  font-size: 26px;
+}
+
+.playerpanel__reserved-item .cardview__cost {
+  gap: 2px;
+}
+
+.playerpanel__nobles-row {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}

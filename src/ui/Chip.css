@@ -1,0 +1,115 @@
+.chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  padding: 0;
+  border-radius: 50%;
+  transition: transform 0.16s ease, filter 0.16s ease;
+}
+
+.chip--clickable:hover:not(.chip--disabled) {
+  transform: translateY(-2px) scale(1.04);
+}
+
+.chip--clickable:active:not(.chip--disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+.chip--disabled {
+  opacity: 0.35;
+  filter: grayscale(0.6);
+}
+
+.chip--selected {
+  filter: drop-shadow(0 0 0 2px var(--ink)) drop-shadow(0 4px 10px rgba(31, 26, 19, 0.3));
+  transform: translateY(-2px);
+}
+
+.chip--selected::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink);
+  pointer-events: none;
+}
+
+.chip__svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.chip__count {
+  position: absolute;
+  bottom: -4px;
+  right: -4px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 600;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.2px solid var(--ink);
+  line-height: 1;
+}
+
+.chip--lg .chip__count {
+  font-size: 13px;
+  min-width: 22px;
+  height: 22px;
+  border-radius: 11px;
+  bottom: -2px;
+  right: -2px;
+}
+
+/* Per-color CSS vars consumed by the SVG gradient */
+.chip--diamond {
+  --base: var(--diamond);
+  --hl: #fdf9eb;
+  --shadow: var(--diamond-shadow);
+  --ink-text: var(--diamond-ink);
+  --ink-overlay: var(--diamond-ink);
+}
+.chip--sapphire {
+  --base: var(--sapphire);
+  --hl: #4869a8;
+  --shadow: var(--sapphire-shadow);
+  --ink-text: var(--sapphire-ink);
+  --ink-overlay: #ffffff;
+}
+.chip--emerald {
+  --base: var(--emerald);
+  --hl: #3e8a62;
+  --shadow: var(--emerald-shadow);
+  --ink-text: var(--emerald-ink);
+  --ink-overlay: #ffffff;
+}
+.chip--ruby {
+  --base: var(--ruby);
+  --hl: #c44256;
+  --shadow: var(--ruby-shadow);
+  --ink-text: var(--ruby-ink);
+  --ink-overlay: #ffffff;
+}
+.chip--onyx {
+  --base: var(--onyx);
+  --hl: #4a4a4a;
+  --shadow: var(--onyx-shadow);
+  --ink-text: var(--onyx-ink);
+  --ink-overlay: #ffffff;
+}
+.chip--gold {
+  --base: var(--gold);
+  --hl: #e7c068;
+  --shadow: var(--gold-shadow);
+  --ink-text: var(--gold-ink);
+  --ink-overlay: var(--gold-ink);
+}

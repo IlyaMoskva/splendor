@@ -1,0 +1,111 @@
+.return-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(31, 26, 19, 0.5);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 150;
+  animation: fade-in 0.16s ease;
+}
+
+.return-overlay__panel {
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-lg);
+  padding: 28px 36px;
+  width: 100%;
+  max-width: 560px;
+  box-shadow: var(--shadow-lift);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+}
+
+.return-overlay__panel::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 0.5px solid var(--rule);
+  border-radius: var(--radius);
+  pointer-events: none;
+}
+
+.return-overlay__title {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.return-overlay__preamble {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-style: italic;
+  color: var(--ink-soft);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.return-overlay__row {
+  display: flex;
+  gap: 22px;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 14px 0 8px;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.return-overlay__slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+}
+
+.return-overlay__chosen {
+  background: var(--ruby);
+  color: var(--paper);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 10px;
+  line-height: 1;
+}
+
+.return-overlay__hint {
+  color: var(--ink-faint);
+  font-size: 9px;
+  font-style: normal;
+  margin-top: -2px;
+}
+
+.return-overlay__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-top: 6px;
+}
+
+.return-overlay__status {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-style: italic;
+  color: var(--ink);
+}
+
+.return-overlay__ready {
+  color: var(--emerald);
+  font-weight: 600;
+}
+
+.return-overlay__actions {
+  display: flex;
+  gap: 10px;
+}

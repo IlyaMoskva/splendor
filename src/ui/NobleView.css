@@ -1,0 +1,97 @@
+.noble {
+  --size: 112px;
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+  background: var(--paper-deep);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: var(--shadow-card);
+  background-image:
+    radial-gradient(at 50% 30%, rgba(180, 138, 58, 0.12) 0%, transparent 60%),
+    repeating-linear-gradient(
+      45deg,
+      transparent 0px,
+      transparent 4px,
+      rgba(180, 138, 58, 0.04) 4px,
+      rgba(180, 138, 58, 0.04) 5px
+    );
+}
+
+.noble::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 0.6px solid var(--gold);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.noble__points {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1;
+}
+
+.noble__points::after {
+  content: '✦';
+  font-size: 11px;
+  margin-left: 2px;
+  color: var(--gold);
+}
+
+.noble__monogram {
+  font-family: var(--font-display);
+  font-size: 44px;
+  font-weight: 500;
+  color: var(--ink);
+  font-style: italic;
+  letter-spacing: -0.02em;
+  margin-top: 4px;
+}
+
+.noble__reqs {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.noble__req {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.noble__req-num {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.noble--compact {
+  --size: 60px;
+  padding: 4px;
+}
+
+.noble--compact .noble__monogram {
+  display: none;
+}
+
+.noble--compact .noble__points {
+  font-size: 14px;
+  position: static;
+}
+
+.noble--compact .noble__reqs {
+  gap: 2px;
+}
