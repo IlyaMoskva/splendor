@@ -12,9 +12,10 @@
 import { CardView } from './CardView';
 import { Chip } from './Chip';
 import { NobleView } from './NobleView';
-import type { GemColor, Player } from '../core/types';
+import type { ChipColor, GemColor, Player } from '../core/types';
 import { CHIP_COLORS, GEM_COLORS } from '../core/types';
 import { discountOf, playerPoints } from '../core/helpers';
+import { useGame } from '../store/gameStore';
 import './PlayerPanel.css';
 
 interface PlayerPanelProps {
@@ -41,6 +42,19 @@ export function PlayerPanel({
   const points = playerPoints(player);
   const discount = discountOf(player);
 
+  // In the returning-chips phase, the CURRENT player's own chips become
+  // clickable so they can choose what to give back. We read the phase here
+  // because PlayerPanel owns the chip row.
+  const phase = useGame((s) => s.phase);
+  const toggleReturn = useGame((s) => s.toggleReturn);
+  const returning =
+    isCurrent && !isBot && phase.kind === 'returning-chips' ? phase : null;
+
+  function returnCountFor(color: ChipColor): number {
+    if (!returning) return 0;
+    return returning.returns[color] ?? 0;
+  }
+
   return (
     <aside
       className={['playerpanel', isCurrent && 'playerpanel--current'].filter(Boolean).join(' ')}
@@ -62,17 +76,38 @@ export function PlayerPanel({
       </header>
 
       <section className="playerpanel__chips">
-        <div className="label">Chips</div>
+        <div className="label">
+          Chips
+          {returning && (
+            <span className="playerpanel__return-hint">
+              {' — click to return '}
+              <strong>
+                {sumReturns(returning.returns)}/{returning.overflow}
+              </strong>
+            </span>
+          )}
+        </div>
         <div className="playerpanel__chips-row">
-          {CHIP_COLORS.map((color) => (
-            <Chip
-              key={color}
-              color={color}
-              size="sm"
-              count={player.chips[color] ?? 0}
-              disabled={(player.chips[color] ?? 0) === 0}
-            />
-          ))}
+          {CHIP_COLORS.map((color) => {
+            const held = player.chips[color] ?? 0;
+            const returnCount = returnCountFor(color);
+            const clickable = !!returning && held > 0;
+            return (
+              <div key={color} className="playerpanel__chip-slot">
+                <Chip
+                  color={color}
+                  size="sm"
+                  count={held}
+                  disabled={held === 0 && !clickable}
+                  selected={returnCount > 0}
+                  {...(clickable ? { onClick: () => toggleReturn(color) } : {})}
+                />
+                {returnCount > 0 && (
+                  <span className="playerpanel__return-badge num">−{returnCount}</span>
+                )}
+              </div>
+            );
+          })}
         </div>
       </section>
 
@@ -123,4 +158,10 @@ export function PlayerPanel({
       )}
     </aside>
   );
+}
+
+function sumReturns(returns: Partial<Record<ChipColor, number>>): number {
+  let n = 0;
+  for (const v of Object.values(returns)) n += v ?? 0;
+  return n;
 }

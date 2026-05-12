@@ -277,6 +277,83 @@ describe('RESERVE', () => {
     expect(r.state.players[0]!.chips.gold).toBeUndefined();
   });
 
+  it('requires returning 1 chip when reserve pushes hand to 11', () => {
+    // Player has 10 chips. Reserve gains 1 gold from a non-empty supply.
+    // Must return exactly 1 chip.
+    let state = freshGame();
+    const p1 = state.players[0]!;
+    state = {
+      ...state,
+      players: [
+        {
+          ...p1,
+          chips: { diamond: 2, sapphire: 2, emerald: 2, ruby: 2, onyx: 2 },
+        },
+        state.players[1]!,
+      ],
+    };
+    // No returns → should fail.
+    const r1 = apply(
+      state,
+      { kind: 'RESERVE', source: { from: 'row', tier: 1, index: 0 } },
+      'p1',
+    );
+    expect(r1.ok).toBe(false);
+
+    // With returning 1 diamond → should succeed.
+    const r2 = apply(
+      state,
+      {
+        kind: 'RESERVE',
+        source: { from: 'row', tier: 1, index: 0 },
+        returns: { diamond: 1 },
+      },
+      'p1',
+    );
+    expect(r2.ok).toBe(true);
+    if (!r2.ok) return;
+    const after = r2.state.players[0]!;
+    // Hand: 10 - 1 (returned diamond) + 1 gold = 10.
+    const total =
+      (after.chips.diamond ?? 0) +
+      (after.chips.sapphire ?? 0) +
+      (after.chips.emerald ?? 0) +
+      (after.chips.ruby ?? 0) +
+      (after.chips.onyx ?? 0) +
+      (after.chips.gold ?? 0);
+    expect(total).toBe(10);
+    expect(after.reserved).toHaveLength(1);
+    expect(after.chips.gold).toBe(1);
+    expect(after.chips.diamond).toBe(1); // started 2, returned 1
+  });
+
+  it('allows returning the just-received gold itself', () => {
+    let state = freshGame();
+    state = {
+      ...state,
+      players: [
+        {
+          ...state.players[0]!,
+          chips: { diamond: 2, sapphire: 2, emerald: 2, ruby: 2, onyx: 2 },
+        },
+        state.players[1]!,
+      ],
+    };
+    // Return the gold we just got — net hand stays at 10.
+    const r = apply(
+      state,
+      {
+        kind: 'RESERVE',
+        source: { from: 'row', tier: 1, index: 0 },
+        returns: { gold: 1 },
+      },
+      'p1',
+    );
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.state.players[0]!.chips.gold).toBeUndefined();
+  });
+
   it('requires returning 1 chip when hand is full and gold is gained', () => {
     // Regression for the bug where the UI submitted RESERVE without `returns`
     // when the player had 10 chips: gold would push to 11 and reducer rejected.

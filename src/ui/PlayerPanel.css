@@ -83,6 +83,49 @@
   flex-wrap: wrap;
 }
 
+.playerpanel__chip-slot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.playerpanel__return-badge {
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  background: var(--ruby);
+  color: var(--paper);
+  font-size: 10px;
+  font-weight: 700;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.2px solid var(--paper);
+  line-height: 1;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.playerpanel__return-hint {
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: var(--ruby);
+  margin-left: 6px;
+}
+
+.playerpanel__return-hint strong {
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
 .playerpanel__bonus {
   display: flex;
   align-items: center;

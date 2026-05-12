@@ -17,7 +17,17 @@
 import { create } from 'zustand';
 import { apply } from '../core/reducer';
 import { setupGame } from '../core/setup';
-import type { Action, ChipColor, GameState, GemColor } from '../core/types';
+import type {
+  Action,
+  BuyAction,
+  Card,
+  ChipColor,
+  GameState,
+  GemColor,
+  Noble,
+  Player,
+} from '../core/types';
+import { GEM_COLORS } from '../core/types';
 import { Bot, createGreedyBot } from '../ai/bot';
 
 export type Phase =
@@ -57,6 +67,10 @@ interface Store {
   // Chip-returning sub-state
   toggleReturn(color: ChipColor): void;
   confirmReturns(): void;
+
+  // Noble-choice sub-state
+  chooseNoble(nobleIndex: number): void;
+  cancelPending(): void;
 
   clearError(): void;
 }
@@ -148,6 +162,28 @@ export const useGame = create<Store>((set, get) => ({
           error: null,
         });
         return;
+      }
+    }
+
+    // Pre-check: a BUY may qualify for 2+ nobles simultaneously, in which
+    // case the player must pick one. The reducer enforces this with an error
+    // if nobleChoice is missing — but here we intercept BEFORE that, find
+    // the candidates, and route the user through choosing-noble.
+    if (action.kind === 'BUY' && action.nobleChoice === undefined) {
+      const card = locatePurchasedCard(state, currentPlayer, action);
+      if (card) {
+        const candidates = noblesQualifyingAfterBuy(state, currentPlayer, card);
+        if (candidates.length >= 2) {
+          set({
+            phase: {
+              kind: 'choosing-noble',
+              pending: action,
+              nobleIds: candidates.map((n) => n.id),
+            },
+            error: null,
+          });
+          return;
+        }
       }
     }
 
@@ -311,6 +347,19 @@ export const useGame = create<Store>((set, get) => ({
     submit(withReturns);
   },
 
+  chooseNoble(nobleIndex: number) {
+    const { phase } = get();
+    if (phase.kind !== 'choosing-noble') return;
+    const pending = phase.pending;
+    if (pending.kind !== 'BUY') return;
+    // Replay the buy with the chosen noble index.
+    get().submit({ ...pending, nobleChoice: nobleIndex });
+  },
+
+  cancelPending() {
+    set({ phase: { kind: 'idle' }, error: null });
+  },
+
   clearError() {
     set({ error: null });
   },
@@ -402,4 +451,46 @@ function computePostTakeChips(
       break;
   }
   return out;
+}
+
+/**
+ * Look up the actual Card that a BUY action targets. The action only carries
+ * a location reference (tier+index or reserved cardId), so the UI layer
+ * resolves it here to inspect properties like the bonus color.
+ */
+function locatePurchasedCard(
+  state: GameState,
+  player: Player,
+  action: BuyAction,
+): Card | null {
+  const src = action.source;
+  if (src.from === 'row') {
+    return state.rows[src.tier][src.index] ?? null;
+  }
+  return player.reserved.find((c) => c.id === src.cardId) ?? null;
+}
+
+/**
+ * Compute which nobles will qualify for `player` AFTER buying `card`.
+ * Doesn't mutate state; just adds card.bonus to the player's discount
+ * and checks each available noble's requirement.
+ */
+function noblesQualifyingAfterBuy(
+  state: GameState,
+  player: Player,
+  card: Card,
+): Noble[] {
+  // Build the post-purchase discount bag.
+  const discount: Partial<Record<GemColor, number>> = {};
+  for (const b of player.bought) {
+    discount[b.bonus] = (discount[b.bonus] ?? 0) + 1;
+  }
+  discount[card.bonus] = (discount[card.bonus] ?? 0) + 1;
+
+  return state.nobles.filter((noble) => {
+    for (const color of GEM_COLORS) {
+      if ((discount[color] ?? 0) < (noble.requirement[color] ?? 0)) return false;
+    }
+    return true;
+  });
 }

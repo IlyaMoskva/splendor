@@ -1,12 +1,16 @@
 # Splendor (web)
 
 Browser-based implementation of the Splendor board game (2014, Marc André).
-Plays 2–4 players locally (hot-seat) now; networked P2P play and an AI bot
-are coming in later phases.
+Plays 2–4 players locally (hot-seat) and against a built-in AI bot. P2P
+network play is on the roadmap.
+
+See [CHANGELOG.md](./CHANGELOG.md) for what's been built so far, and
+[CLAUDE.md](./CLAUDE.md) for project rules if you use Claude Code on this
+repo.
 
 ## Status
 
-**Phase 1 — Game Core ✓**  rules, data, validators, 26 unit tests
+**Phase 1 — Game Core ✓**  rules, data, validators, 30 unit tests
 **Phase 2 — UI & hot-seat ✓**  full React UI, classical paper aesthetic
 **Phase 3 — AI bot ✓**  greedy heuristic, beats random 50/50 in benchmarks
 **Phase 4 — P2P networking**  not started
@@ -16,7 +20,7 @@ are coming in later phases.
 ```bash
 npm install
 npm run dev          # http://localhost:5173
-npm run test         # 26 tests
+npm run test         # 49 tests
 npm run build        # production build to dist/
 ```
 

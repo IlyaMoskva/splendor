@@ -13,6 +13,12 @@ import './NobleView.css';
 interface NobleViewProps {
   noble: Noble;
   compact?: boolean;
+  /** Tile pulses to invite a click (e.g. when this noble is a choice option). */
+  highlighted?: boolean;
+  /** Tile is faded to push attention to the highlighted ones. */
+  dimmed?: boolean;
+  /** If provided, the tile is clickable and calls this on click. */
+  onSelect?: () => void;
 }
 
 // Stable monogram letter per noble id (purely decorative).
@@ -25,13 +31,38 @@ function monogramFor(id: string): string {
   return MONOGRAMS[idx % MONOGRAMS.length]!;
 }
 
-export function NobleView({ noble, compact }: NobleViewProps) {
+export function NobleView({ noble, compact, highlighted, dimmed, onSelect }: NobleViewProps) {
   const reqs: [GemColor, number][] = GEM_COLORS
     .map((c): [GemColor, number] => [c, noble.requirement[c] ?? 0])
     .filter(([, n]) => n > 0);
 
+  const cls = [
+    'noble',
+    compact && 'noble--compact',
+    highlighted && 'noble--highlighted',
+    dimmed && 'noble--dimmed',
+    onSelect && 'noble--clickable',
+  ]
+    .filter(Boolean)
+    .join(' ');
+
   return (
-    <div className={['noble', compact && 'noble--compact'].filter(Boolean).join(' ')}>
+    <div
+      className={cls}
+      onClick={onSelect}
+      role={onSelect ? 'button' : undefined}
+      tabIndex={onSelect ? 0 : undefined}
+      onKeyDown={
+        onSelect
+          ? (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                onSelect();
+              }
+            }
+          : undefined
+      }
+    >
       <div className="noble__points">{noble.points}</div>
       {!compact && <div className="noble__monogram">{monogramFor(noble.id)}</div>}
       <div className="noble__reqs">

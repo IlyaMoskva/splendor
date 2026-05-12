@@ -95,3 +95,35 @@
 .noble--compact .noble__reqs {
   gap: 2px;
 }
+
+/* --- Selection states (used during the choosing-noble phase) --- */
+
+.noble--clickable {
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.noble--clickable:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lift);
+}
+
+.noble--clickable:focus-visible {
+  outline: 2px solid var(--ruby);
+  outline-offset: 4px;
+}
+
+.noble--highlighted {
+  animation: noble-pulse 1.4s ease-in-out infinite;
+  box-shadow: var(--shadow-card), 0 0 0 2px var(--ruby);
+}
+
+@keyframes noble-pulse {
+  0%, 100% { box-shadow: var(--shadow-card), 0 0 0 2px var(--ruby); }
+  50% { box-shadow: var(--shadow-lift), 0 0 0 3px var(--ruby); }
+}
+
+.noble--dimmed {
+  opacity: 0.35;
+  filter: grayscale(0.4);
+}

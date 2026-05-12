@@ -27,6 +27,9 @@ export function Board() {
   const toggleChip = useGame((s) => s.toggleChip);
   const clearPicking = useGame((s) => s.clearPicking);
   const confirmPicking = useGame((s) => s.confirmPicking);
+  const confirmReturns = useGame((s) => s.confirmReturns);
+  const chooseNoble = useGame((s) => s.chooseNoble);
+  const cancelPending = useGame((s) => s.cancelPending);
   const bots = useGame((s) => s.bots);
 
   const currentPlayer = state.players[state.currentPlayer]!;
@@ -59,9 +62,19 @@ export function Board() {
   return (
     <main className={['board', currentIsBot && 'board--locked'].filter(Boolean).join(' ')}>
       <section className="board__nobles">
-        {state.nobles.map((n) => (
-          <NobleView key={n.id} noble={n} />
-        ))}
+        {state.nobles.map((n, idx) => {
+          const isChoosing = phase.kind === 'choosing-noble';
+          const isCandidate = isChoosing && phase.nobleIds.includes(n.id);
+          return (
+            <NobleView
+              key={n.id}
+              noble={n}
+              highlighted={isCandidate}
+              dimmed={isChoosing && !isCandidate}
+              {...(isCandidate ? { onSelect: () => chooseNoble(idx) } : {})}
+            />
+          );
+        })}
       </section>
 
       {([3, 2, 1] as Tier[]).map((tier) => (
@@ -126,11 +139,34 @@ export function Board() {
                 {pickActionLabel(picked)}
               </button>
             </>
+          ) : phase.kind === 'returning-chips' ? (
+            <>
+              <div className="board__hint label">
+                Return {phase.overflow} chip(s) — click chips in your panel
+              </div>
+              <button className="btn btn--ghost" onClick={cancelPending}>
+                Cancel
+              </button>
+              <button
+                className="btn btn--primary"
+                onClick={confirmReturns}
+                disabled={sumReturns(phase.returns) !== phase.overflow}
+              >
+                Confirm return
+              </button>
+            </>
+          ) : phase.kind === 'choosing-noble' ? (
+            <>
+              <div className="board__hint label">
+                Multiple nobles qualify — click the one whose visit you accept
+              </div>
+              <button className="btn btn--ghost" onClick={cancelPending}>
+                Cancel purchase
+              </button>
+            </>
           ) : (
             <div className="board__hint label">
-              {phase.kind === 'returning-chips'
-                ? `Return ${phase.overflow} chip(s) — click your held chips below`
-                : 'Click chips to take • Click cards to buy or reserve'}
+              Click chips to take • Click cards to buy or reserve
             </div>
           )}
         </div>
@@ -149,6 +185,12 @@ function pickActionLabel(picked: GemColor[]): string {
   if (picked.length === 2 && picked[0] === picked[1]) return `Take 2× ${picked[0]}`;
   if (picked.length === 3) return 'Take 3';
   return 'Take chips';
+}
+
+function sumReturns(returns: Record<string, number | undefined>): number {
+  let n = 0;
+  for (const v of Object.values(returns)) n += v ?? 0;
+  return n;
 }
 
 function DeckPile({
